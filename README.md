@@ -4,22 +4,22 @@ A performance comparison module using the [**Java Microbenchmark Harness (JMH)**
 
 If you feel other libraries should be included, or have suggestions for this suite, please get in touch.
 
-## 🎯 Benchmark Scope
+## <picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/target-dark.svg"><img src=".github/icons/target.svg" height="20" alt=""></picture> Benchmark Scope
 
 `IbanBenchmarks` has three groups, covering validation of valid and invalid IBANs as well as IBAN creation from components:
 
 | Benchmark  | Library                                                                            | Description                                              |
 |:----------:|:-----------------------------------------------------------------------------------|:---------------------------------------------------------|
-|   `bmv1`   | [`iban-commons` (de.speedbanking)](https://github.com/SpeedBankingDe/iban-commons) | High-performance ASCII-math validation – **valid** IBANs |
-|   `bmv2`   | [`iban4j` (org.iban4j)](https://iban4j.org/)                                       | Exception-based validation – **valid** IBANs             |
-|   `bmv3`   | [`Apache Commons Validator`](https://commons.apache.org/proper/commons-validator/) | Regex-based IBAN validation – **valid** IBANs            |
-|   `bmv4`   | [`garvelink iban` (nl.garvelink.oss)](https://github.com/barend/java-iban)         | Object-oriented parsing – **valid** IBANs                |
-|   `bmv5`   | [`jbanking` (fr.marcwrobel)](https://github.com/marcwrobel/jbanking)               | Feature-rich banking toolkit – **valid** IBANs           |
-|   `bmi1`   | `iban-commons`                                                                     | Same as bmv1 – **invalid** IBANs (rejection cost)        |
-|   `bmi2`   | `iban4j`                                                                           | Same as bmv2 – **invalid** IBANs (rejection cost)        |
-|   `bmi3`   | `Apache Commons Validator`                                                         | Same as bmv3 – **invalid** IBANs (rejection cost)        |
-|   `bmi4`   | `garvelink iban`                                                                   | Same as bmv4 – **invalid** IBANs (rejection cost)        |
-|   `bmi5`   | `jbanking`                                                                         | Same as bmv5 – **invalid** IBANs (rejection cost)        |
+|   `bmv1`   | [`iban-commons` (de.speedbanking)](https://github.com/SpeedBankingDe/iban-commons) | High-performance ASCII-math validation - **valid** IBANs |
+|   `bmv2`   | [`iban4j` (org.iban4j)](https://iban4j.org/)                                       | Exception-based validation - **valid** IBANs             |
+|   `bmv3`   | [`Apache Commons Validator`](https://commons.apache.org/proper/commons-validator/) | Regex-based IBAN validation - **valid** IBANs            |
+|   `bmv4`   | [`garvelink iban` (nl.garvelink.oss)](https://github.com/barend/java-iban)         | Object-oriented parsing - **valid** IBANs                |
+|   `bmv5`   | [`jbanking` (fr.marcwrobel)](https://github.com/marcwrobel/jbanking)               | Feature-rich banking toolkit - **valid** IBANs           |
+|   `bmi1`   | `iban-commons`                                                                     | Same as bmv1 - **invalid** IBANs (rejection cost)        |
+|   `bmi2`   | `iban4j`                                                                           | Same as bmv2 - **invalid** IBANs (rejection cost)        |
+|   `bmi3`   | `Apache Commons Validator`                                                         | Same as bmv3 - **invalid** IBANs (rejection cost)        |
+|   `bmi4`   | `garvelink iban`                                                                   | Same as bmv4 - **invalid** IBANs (rejection cost)        |
+|   `bmi5`   | `jbanking`                                                                         | Same as bmv5 - **invalid** IBANs (rejection cost)        |
 |   `bmb1`   | `iban-commons`                                                                     | IBAN creation from bank code and account number (DE)     |
 |   `bmb2`   | `iban4j`                                                                           | Same as bmb1                                             |
 |   `bmb3`   | `iban-commons`                                                                     | IBAN creation with calculated national check digit (FR)  |
@@ -39,13 +39,13 @@ For a production-realistic measurement, remove the flag from `@Fork` and re-run.
 
 `BicBenchmarks` compares BIC validation of `iban-commons` (`bmv1`/`bmi1`), `iban4j` (`bmv2`/`bmi2`) and `jbanking` (`bmv3`/`bmi3`), again on valid and invalid input.
 
-## ⚙️ Requirements & Environment
+## <picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/settings-dark.svg"><img src=".github/icons/settings.svg" height="20" alt=""></picture> Requirements & Environment
 
-* **JDK** – [Java 21 or higher](https://adoptium.net/de/temurin/releases)
-* **Build Tool** – [Apache Maven 3.9+](https://maven.apache.org/)
-* **OS** – Linux (recommended for CPU affinity via `taskset`) or Windows
+* **JDK** - [Java 21 or higher](https://adoptium.net/de/temurin/releases)
+* **Build Tool** - [Apache Maven 3.9+](https://maven.apache.org/)
+* **OS** - Linux (recommended for CPU affinity via `taskset`) or Windows
 
-## 🚀 Building and Execution
+## <picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/rocket-dark.svg"><img src=".github/icons/rocket.svg" height="20" alt=""></picture> Building and Execution
 
 The project uses the `maven-shade-plugin` to produce a single executable JAR containing all dependencies including the JMH runner.
 
@@ -61,7 +61,7 @@ This produces `target/iban-commons-benchmarks.jar` and copies the run scripts to
 
 ### 2. Run Automated Benchmarks
 
-The provided scripts detect system information, configure SerialGC for minimal measurement noise, and – on Linux – pin execution to a single CPU core to minimise measurement jitter.
+The provided scripts detect system information, configure SerialGC for minimal measurement noise, and - on Linux - pin execution to a single CPU core to minimise measurement jitter.
 
 **Linux:**
 ```bash
@@ -90,54 +90,54 @@ java -jar target/iban-commons-benchmarks.jar IbanBenchmarks -prof gc
 
 Results are written as `.log` and `.json` to `target/` and automatically archived to `benchmarks/history/` for regression tracking.
 
-## 📊 Results & Visualization
+## <picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/chart-bar-dark.svg"><img src=".github/icons/chart-bar.svg" height="20" alt=""></picture> Results & Visualization
 
 To visualize results interactively:
 
 1. Go to **[JMH Visualizer](https://jmh.morethan.io/)**.
 2. Drag and drop the `.json` file from `target/` or `benchmarks/history/`.
 
-### 📊 Latest Performance Snapshot (2026-10-25)
+### Latest Performance Snapshot (2026-10-25)
 
 Measured with **iban-commons 1.8.13** on **Intel(R) Core(TM) i7-1165G7 @ 2.80GHz**, **OpenJDK 25.0.3**, Linux,
 single core (`taskset -c 0`), SerialGC, `-XX:-StackTraceInThrowable`.
-3 forks × 5 iterations × 2 s each. Competing libraries in the versions declared in `pom.xml`.
+3 forks x 5 iterations x 2 s each. Competing libraries in the versions declared in `pom.xml`.
 
 #### Valid IBANs (best-case / accept path)
 
 |   #   | Library              |  Throughput (ops/s) |  Memory (B/op) | vs. iban-commons |
 |:-----:|:---------------------|--------------------:|---------------:|:----------------:|
-| bmv1  | 🌟 **iban-commons**  |       **5,755,902** |          **0** |     baseline     |
-| bmv5  | jbanking             |           4,258,449 |            325 |   ~1.4× slower   |
-| bmv2  | iban4j               |           4,207,195 |            506 |   ~1.4× slower   |
-| bmv3  | Apache Commons       |           3,052,124 |            398 |   ~1.9× slower   |
-| bmv4  | Garvelink            |           1,906,954 |            725 |   ~3.0× slower   |
+| bmv1  | **iban-commons**     |       **5,755,902** |          **0** |     baseline     |
+| bmv5  | jbanking             |           4,258,449 |            325 |   ~1.4x slower   |
+| bmv2  | iban4j               |           4,207,195 |            506 |   ~1.4x slower   |
+| bmv3  | Apache Commons       |           3,052,124 |            398 |   ~1.9x slower   |
+| bmv4  | Garvelink            |           1,906,954 |            725 |   ~3.0x slower   |
 
 #### Invalid IBANs (rejection path)
 
 |   #   | Library              |  Throughput (ops/s) |  Memory (B/op) | vs. iban-commons |
 |:-----:|:---------------------|--------------------:|---------------:|:----------------:|
-| bmi1  | 🌟 **iban-commons**  |      **10,883,875** |          **0** |     baseline     |
-| bmi5  | jbanking             |           7,322,453 |            171 |   ~1.5× slower   |
-| bmi3  | Apache Commons       |           6,065,384 |            210 |   ~1.8× slower   |
-| bmi2  | iban4j               |           2,089,403 |            972 |   ~5.2× slower   |
-| bmi4  | Garvelink            |           1,980,023 |            559 |   ~5.5× slower   |
+| bmi1  | **iban-commons**     |      **10,883,875** |          **0** |     baseline     |
+| bmi5  | jbanking             |           7,322,453 |            171 |   ~1.5x slower   |
+| bmi3  | Apache Commons       |           6,065,384 |            210 |   ~1.8x slower   |
+| bmi2  | iban4j               |           2,089,403 |            972 |   ~5.2x slower   |
+| bmi4  | Garvelink            |           1,980,023 |            559 |   ~5.5x slower   |
 
 #### IBAN creation from components
 
 |   #   | Library                        |  Throughput (ops/s) |  Memory (B/op) |
 |:-----:|:-------------------------------|--------------------:|---------------:|
-| bmb1  | 🌟 **iban-commons** (DE)       |       **4,656,409** |        **120** |
+| bmb1  | **iban-commons** (DE)          |       **4,656,409** |        **120** |
 | bmb2  | iban4j (DE)                    |           2,401,856 |          1,524 |
-| bmb3  | 🌟 **iban-commons** (FR, NCD)  |       **3,664,765** |        **152** |
+| bmb3  | **iban-commons** (FR, NCD)     |       **3,664,765** |        **152** |
 
 #### BICs
 
 |   #   | Library              | Valid (ops/s) | Invalid (ops/s) |  Memory (B/op) |
 |:-----:|:---------------------|--------------:|----------------:|---------------:|
-| bmv1/bmi1 | 🌟 **iban-commons** | **34,404,044** | **49,769,526** |          **0** |
-| bmv3/bmi3 | jbanking         |    32,826,481 |      30,565,190 |          46–48 |
-| bmv2/bmi2 | iban4j           |    17,927,819 |       8,616,491 |        144–215 |
+| bmv1/bmi1 | **iban-commons**    | **34,404,044** | **49,769,526** |          **0** |
+| bmv3/bmi3 | jbanking         |    32,826,481 |      30,565,190 |          46-48 |
+| bmv2/bmi2 | iban4j           |    17,927,819 |       8,616,491 |        144-215 |
 
 Memory figures (B/op) from JMH `gc.alloc.rate.norm` profiler.
 
