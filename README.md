@@ -97,9 +97,9 @@ To visualize results interactively:
 1. Go to **[JMH Visualizer](https://jmh.morethan.io/)**.
 2. Drag and drop the `.json` file from `target/` or `benchmarks/history/`.
 
-### Latest Performance Snapshot (2026-10-25)
+### Latest Performance Snapshot (2026-11-27)
 
-Measured with **iban-commons 1.8.13** on **Intel(R) Core(TM) i7-1165G7 @ 2.80GHz**, **OpenJDK 25.0.3**, Linux,
+Measured with **iban-commons 1.8.14** on **Intel(R) Core(TM) i7-1165G7 @ 2.80GHz**, **OpenJDK 25.0.3**, Linux,
 single core (`taskset -c 0`), SerialGC, `-XX:-StackTraceInThrowable`.
 3 forks x 5 iterations x 2 s each. Competing libraries in the versions declared in `pom.xml`.
 
@@ -107,37 +107,37 @@ single core (`taskset -c 0`), SerialGC, `-XX:-StackTraceInThrowable`.
 
 |   #   | Library              |  Throughput (ops/s) |  Memory (B/op) | vs. iban-commons |
 |:-----:|:---------------------|--------------------:|---------------:|:----------------:|
-| bmv1  | **iban-commons**     |       **5,755,902** |          **0** |     baseline     |
-| bmv5  | jbanking             |           4,258,449 |            325 |   ~1.4x slower   |
-| bmv2  | iban4j               |           4,207,195 |            506 |   ~1.4x slower   |
-| bmv3  | Apache Commons       |           3,052,124 |            398 |   ~1.9x slower   |
-| bmv4  | Garvelink            |           1,906,954 |            725 |   ~3.0x slower   |
+| bmv1  | **iban-commons**     |       **5,910,767** |          **0** |     baseline     |
+| bmv5  | jbanking             |           4,325,613 |            325 |   ~1.4x slower   |
+| bmv2  | iban4j               |           4,273,620 |            505 |   ~1.4x slower   |
+| bmv3  | Apache Commons       |           3,078,120 |            398 |   ~1.9x slower   |
+| bmv4  | Garvelink            |           1,908,918 |            724 |   ~3.1x slower   |
 
 #### Invalid IBANs (rejection path)
 
 |   #   | Library              |  Throughput (ops/s) |  Memory (B/op) | vs. iban-commons |
 |:-----:|:---------------------|--------------------:|---------------:|:----------------:|
-| bmi1  | **iban-commons**     |      **10,883,875** |          **0** |     baseline     |
-| bmi5  | jbanking             |           7,322,453 |            171 |   ~1.5x slower   |
-| bmi3  | Apache Commons       |           6,065,384 |            210 |   ~1.8x slower   |
-| bmi2  | iban4j               |           2,089,403 |            972 |   ~5.2x slower   |
-| bmi4  | Garvelink            |           1,980,023 |            559 |   ~5.5x slower   |
+| bmi1  | **iban-commons**     |      **11,217,693** |          **0** |     baseline     |
+| bmi5  | jbanking             |           7,761,777 |            179 |   ~1.4x slower   |
+| bmi3  | Apache Commons       |           6,417,898 |            210 |   ~1.7x slower   |
+| bmi2  | iban4j               |           2,338,722 |            967 |   ~4.8x slower   |
+| bmi4  | Garvelink            |           2,206,021 |            559 |   ~5.1x slower   |
 
 #### IBAN creation from components
 
 |   #   | Library                        |  Throughput (ops/s) |  Memory (B/op) |
 |:-----:|:-------------------------------|--------------------:|---------------:|
-| bmb1  | **iban-commons** (DE)          |       **4,656,409** |        **120** |
-| bmb2  | iban4j (DE)                    |           2,401,856 |          1,524 |
-| bmb3  | **iban-commons** (FR, NCD)     |       **3,664,765** |        **152** |
+| bmb1  | **iban-commons** (DE)          |       **5,113,444** |        **120** |
+| bmb2  | iban4j (DE)                    |           2,685,643 |          1,508 |
+| bmb3  | **iban-commons** (FR, NCD)     |       **3,749,255** |        **152** |
 
 #### BICs
 
 |   #   | Library              | Valid (ops/s) | Invalid (ops/s) |  Memory (B/op) |
 |:-----:|:---------------------|--------------:|----------------:|---------------:|
-| bmv1/bmi1 | **iban-commons**    | **34,404,044** | **49,769,526** |          **0** |
-| bmv3/bmi3 | jbanking         |    32,826,481 |      30,565,190 |          46-48 |
-| bmv2/bmi2 | iban4j           |    17,927,819 |       8,616,491 |        144-215 |
+| bmv1/bmi1 | **iban-commons**    | **35,119,737** | **50,313,328** |          **0** |
+| bmv3/bmi3 | jbanking         |    33,306,930 |      30,778,754 |          46-48 |
+| bmv2/bmi2 | iban4j           |    18,312,706 |       8,857,826 |        144-215 |
 
 Memory figures (B/op) from JMH `gc.alloc.rate.norm` profiler.
 
@@ -148,8 +148,9 @@ library that validates without any heap allocation. Its IBAN rejection path is n
 as its accept path, because many invalid IBANs fail the length or country code check before the
 Mod-97 computation is reached.
 
-**Compared to 1.8.12**, measured in the same session, IBAN validation got about 6% faster on valid
-and 9% faster on invalid input, since a single `CountryValidator` class now serves all countries.
+**Compared to 1.8.13**, measured on 2026-10-25, the performance of iban-commons is unchanged, as
+1.8.14 only changed Android compatibility. All libraries, including the unchanged competitors,
+measured 1-12% faster this time, so the difference lies in the measuring conditions, not in the code.
 
 **jbanking** remains the strongest challenger on IBANs and comes close on valid BICs.
 **iban4j** has caught up on valid IBANs and now ranks with jbanking, but still allocates heavily
