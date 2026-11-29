@@ -26,7 +26,7 @@ If you feel other libraries should be included, or have suggestions for this sui
 
 The builder group only covers `iban-commons` and `iban4j`, the other libraries offer no comparable API to build an IBAN from its components. `bmb3` only covers `iban-commons`, since iban4j expects the national check digit to be passed in.
 
-The test dataset uses compact (unformatted) IBAN strings across all supported countries, generated randomly per run to prevent JIT over-specialization.
+The test dataset uses compact (unformatted) IBAN strings of the SEPA countries, evenly distributed and generated randomly per run to prevent JIT over-specialization. Exotic registry entries are left out, since they hardly matter in day-to-day payments.
 Each invalid IBAN is derived from a valid one via `RandomIban.invalidString()`, which applies one of six sabotage strategies with equal probability:
 incrementing a check digit (triggering a Mod-97 failure), replacing the country code with the non-registered code XY, substituting a valid but mismatched ISO 3166 country code, injecting a letter into the numeric BBAN section, swapping two adjacent characters (transposition), or truncating the string below the minimum structural length.
 

@@ -285,7 +285,7 @@ public final class IbanBenchmarks {
          * <p>
          * The following steps are performed in order:
          * <ol>
-         *   <li>Generate {@value IbanBenchmarks#TARGET_SIZE} random IBANs.</li>
+         *   <li>Generate {@value IbanBenchmarks#TARGET_SIZE} random SEPA IBANs.</li>
          *   <li>Obtain the Apache Commons validator singleton.</li>
          *   <li>Reset {@link IbanConfig} to its default to establish a pure ISO 7064
          *       Mod 97-10 baseline (disables NCD features, space formatting, and
@@ -319,6 +319,9 @@ public final class IbanBenchmarks {
 
         /**
          * Generates an array of random, compact IBANs via {@link RandomIban}.
+         * <p>
+         * Limited to the SEPA countries, evenly distributed, so that the dataset reflects the
+         * IBANs that matter in day-to-day payments rather than exotic registry entries.
          *
          * @param size number of IBANs to generate
          * @return array of length {@code size} containing compact IBAN strings
@@ -327,7 +330,7 @@ public final class IbanBenchmarks {
             String[] result = new String[size];
 
             for (int i = 0; i < size; i++) {
-                de.speedbanking.iban.Iban iban = de.speedbanking.iban.RandomIban.any();
+                de.speedbanking.iban.Iban iban = de.speedbanking.iban.RandomIban.ofSepa();
                 result[i] = iban.toString();
             }
 
